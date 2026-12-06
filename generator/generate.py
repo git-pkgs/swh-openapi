@@ -2,7 +2,6 @@
 
 import argparse
 import collections
-import datetime
 import json
 import re
 import sys
@@ -239,9 +238,7 @@ def build(records):
         "openapi": "3.1.0",
         "info": {
             "title": "Software Heritage Web API",
-            # CalVer: the description is regenerated as upstream moves, and the
-            # swh.web release it came from is recorded alongside it.
-            "version": datetime.date.today().isoformat().replace("-", "."),
+            "version": version("swh.web"),
             "x-swh-web-version": version("swh.web"),
             "description": (
                 "Unofficial OpenAPI description of the Software Heritage Web API, "
@@ -284,11 +281,7 @@ def main():
         )
 
     operations = sum(len(v) for v in document["paths"].values())
-    print(
-        f"{document['info']['version']} "
-        f"from swh.web {document['info']['x-swh-web-version']}",
-        file=sys.stderr,
-    )
+    print(f"from swh.web {document['info']['version']}", file=sys.stderr)
     print(f"{len(document['paths'])} paths, {operations} operations", file=sys.stderr)
     if undocumented:
         print(f"{len(undocumented)} routed endpoints carry no api_doc:", file=sys.stderr)
