@@ -13,8 +13,8 @@ built from, so a client can be generated and regenerated as upstream moves.
 `openapi.yaml` is the file to use. It currently describes 63 paths and 70
 operations across 33 named schemas, generated from swh.web 0.17.12.
 
-Its `info.version` is the CalVer date the description was generated, and
-`info.x-swh-web-version` records the swh.web release it came from.
+Its `info.version` and `info.x-swh-web-version` are both the swh.web release it
+was generated from.
 
 ## How it is generated
 
