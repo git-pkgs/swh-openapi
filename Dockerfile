@@ -3,7 +3,7 @@
 # swh.web.browse) at import time, and both ship here.
 FROM python:3.11
 
-ARG SWH_WEB_VERSION=0.17.12
+ARG SWH_WEB_VERSION=0.18.1
 
 RUN pip install --no-cache-dir "swh.web==${SWH_WEB_VERSION}"
 

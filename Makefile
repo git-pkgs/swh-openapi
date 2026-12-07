@@ -1,4 +1,4 @@
-SWH_WEB_VERSION ?= 0.17.12
+SWH_WEB_VERSION ?= 0.18.1
 IMAGE ?= swh-openapi-gen
 # swh.search publishes wheels for linux/amd64 only, and its sdist build needs
 # a JavaScript toolchain, so generation does not run natively on other hosts.
